@@ -1,0 +1,25 @@
+# Local Skills and Gemini specific files
+.dev_skill.md
+.gemini/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+.env
+
+# Docker
+.dockerignore
+
+# Databases
+*.sqlite3
+*.db
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
