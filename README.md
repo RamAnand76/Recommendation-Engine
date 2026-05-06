@@ -1,42 +1,69 @@
-# Freelance Platform Recommendation System
+# Freelance Platform Recommendation Engine
 
-This is a production-ready boilerplate for a search and recommendation system, designed to handle the core challenges of relevance, fairness, and low latency.
+A production-grade, scalable recommendation and search system designed for freelance platforms (like Fiverr or Upwork). This system prioritizes **Relevance**, **Fairness**, and **Data Sovereignty** by using a 100% open-source stack.
 
-## Architecture
-The system follows a 5-stage pipeline:
-1.  **Candidate Retrieval**: Keyword matching using Elasticsearch.
-2.  **Feature Extraction**: Fetching freelancer metrics (rating, response time) and gig metrics (CTR).
-3.  **Ranking**: Heuristic-based weighted scoring (can be evolved to ML).
-4.  **Mixer**: Injecting business logic (Boosted gigs) and fairness (New freelancer boost).
-5.  **Feedback Loop**: API for logging interactions to update metrics.
+## 🏗️ High-Level Architecture
 
-## Tech Stack
--   **FastAPI**: High-performance backend.
--   **PostgreSQL**: Metadata storage.
--   **Elasticsearch**: Fast search and retrieval.
--   **Redis**: Real-time feature storage (Metrics).
--   **Docker**: Orchestration.
+The system follows a modular **5-Stage Recommendation Pipeline**:
 
-## How to Run
+1.  **Candidate Selection**: Filters thousands of gigs down to 100-200 relevant candidates using SEO (Search) or Trending/Similarity (Suggestions).
+2.  **Feature Extraction**: Fetches real-time metrics from the **3 Pillars** (SEO, Engagement, Freelancer Quality).
+3.  **Ranking Engine**: Applies a weighted scoring algorithm to normalize and rank candidates.
+4.  **Result Mixer**: Implements business logic (Boosted Gigs) and fairness (New Freelancer Boost) using a slot-based mixing strategy.
+5.  **Feedback Loop**: Captures implicit signals (clicks, dwell time, saves) to update the ranking features in real-time.
 
-1.  **Build and Start Services**:
+---
+
+## 🧠 The 3 Pillars of Ranking
+
+### Pillar 1: SEO (Reactive Precision)
+*   **Weights**: Title (3.0) > Tags (2.0) > Description (1.0).
+*   **Logic**: Multi-field keyword matching with weighted relevance scoring.
+
+### Pillar 2: CTR & Engagement (Implicit Feedback)
+*   **Metrics**: Click-through Rate (CTR), Dwell Time (ms), Skip Rate, Carousel Interactions, and "Save for Later" signals.
+*   **Purpose**: Learns global "interest" levels to promote services that clients find most valuable.
+
+### Pillar 3: Freelancer Factors (Marketplace Health)
+*   **Metrics**: Rating, Response Time, Delivery Speed, Cancellation Rate, and Current Workload (Pending Jobs).
+*   **Fairness**: Incorporates an "Exploration Budget" that gives new freelancers a 1-week artificial boost to gain their first reviews.
+
+---
+
+## 🛠️ Technical Stack
+
+*   **Backend**: FastAPI (Python 3.10+) - Asynchronous, high-performance API.
+*   **Database**: PostgreSQL / SQLite - Relational metadata storage.
+*   **Search**: OpenSearch / Elasticsearch - Keyword and semantic retrieval.
+*   **Cache**: Redis - Real-time engagement counters and session state.
+*   **ORMs**: SQLAlchemy - Clean database abstraction.
+
+---
+
+## 🚀 Getting Started
+
+1.  **Install Dependencies**:
     ```bash
-    docker-compose up --build
+    pip install -r backend/requirements.txt
     ```
-
 2.  **Seed the Database**:
-    Once the containers are running, run the seeding script:
     ```bash
-    docker-compose exec backend python -m app.seed
+    python -m backend.app.seed
+    ```
+3.  **Run the Server**:
+    ```bash
+    python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+    ```
+4.  **Run the Simulation**:
+    ```bash
+    python simulate_interactions.py
     ```
 
-3.  **Test the Search API**:
-    Open your browser or Postman and go to:
-    `http://localhost:8000/search?q=Web Design`
+---
 
-## Project Structure
--   `backend/app/main.py`: Entry point and pipeline orchestration.
--   `backend/app/services/search_service.py`: Retrieval logic.
--   `backend/app/services/ranking_service.py`: Scoring logic.
--   `backend/app/services/mixer_service.py`: Fairness & Boosting logic.
--   `backend/app/models/models.py`: Database schema.
+## 📈 Roadmap
+- [x] Proactive Suggestion Funnel (MVP)
+- [x] 3-Pillar Scoring Logic
+- [ ] Full Search Funnel (Stage 3 Integration)
+- [ ] OpenSearch/Vector Search Integration
+- [ ] Personalized Two-Tower Neural Ranking
