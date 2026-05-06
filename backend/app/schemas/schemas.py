@@ -7,6 +7,9 @@ class FreelancerBase(BaseModel):
     rating: float
     is_new: bool
 
+    class Config:
+        from_attributes = True
+
 class GigBase(BaseModel):
     id: int
     title: str

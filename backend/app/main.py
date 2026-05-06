@@ -95,3 +95,25 @@ def get_similar_suggestions(gig_id: int, services: tuple = Depends(get_services)
         results=response_items,
         count=len(response_items)
     )
+    
+@app.post("/feedback")
+def log_interaction(gig_id: int, interaction_type: str, db: Session = Depends(get_db)):
+    """
+    Logs user interactions and updates the CTR/Engagement metrics in real-time.
+    """
+    repo = GigRepository(db)
+    metrics = {}
+    
+    if interaction_type == "click":
+        metrics["click_count"] = 1
+    elif interaction_type == "dwell_30s":
+        metrics["total_dwell_time_ms"] = 30000
+    elif interaction_type == "save":
+        metrics["save_count"] = 1
+    elif interaction_type == "skip":
+        metrics["skip_count"] = 1
+    elif interaction_type == "carousel":
+        metrics["carousel_interaction_count"] = 1
+    
+    repo.update_metrics(gig_id, **metrics)
+    return {"status": "success", "logged": interaction_type}
