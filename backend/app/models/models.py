@@ -12,6 +12,7 @@ class Freelancer(Base):
     
     # Pillar 3: Freelancer Factors
     rating = Column(Float, default=0.0)
+    projects_completed = Column(Integer, default=0)
     review_count = Column(Integer, default=0)
     response_time_avg_sec = Column(Integer, default=0)
     delivery_speed_avg_hrs = Column(Float, default=0.0)
@@ -55,6 +56,7 @@ class Gig(Base):
     
     # Revenue / Mixing
     is_boosted = Column(Boolean, default=False)
+    embedding = Column(JSON, nullable=True) # Vector embedding for semantic matching
     created_at = Column(DateTime, default=datetime.utcnow)
 
     freelancer = relationship("Freelancer", back_populates="gigs")

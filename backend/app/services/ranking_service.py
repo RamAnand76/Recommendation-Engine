@@ -42,8 +42,12 @@ class RankingService:
         
         # 4. Reliability (Cancellation rate penalty)
         reliability_factor = 1.0 - f.cancellation_rate
+
+        # 5. Experience (Projects Completed - 100+ is Expert)
+        experience_factor = min(f.projects_completed / 100, 1.0)
         
-        return (rating_factor * 0.4) + (response_factor * 0.2) + (workload_factor * 0.2) + (reliability_factor * 0.2)
+        # Weighted Quality Score
+        return (rating_factor * 0.3) + (response_factor * 0.15) + (workload_factor * 0.15) + (reliability_factor * 0.2) + (experience_factor * 0.2)
 
     def rank_candidates(self, candidates: List[Gig]) -> List[Dict]:
         scored = []
